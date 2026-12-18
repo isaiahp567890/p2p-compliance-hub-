@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isaiah Builds Online — P2P Compliance &amp; Business Banking Hub</title>
+  <style>
+    :root {
+      --navy: #000435;
+      --navy-card: #0b1152;
+      --navy-soft: #131b6b;
+      --white: #FFFFFF;
+      --muted: #c9d1ea;
+      --accent: #D96B2C;
+      --accent-hover: #f07b39;
+      --border: rgba(255, 255, 255, 0.14);
+      --ok: #2ecc71;
+      --warn: #f1c40f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #000435 0%, #0d145c 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 1.25rem 1rem;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-tagline {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      background: var(--navy-soft);
+      border: 1px solid var(--accent);
+      color: var(--white);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .score-pill span {
+      color: var(--accent);
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.9rem 0;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    nav.tabs button {
+      flex: 0 0 auto;
+      background: var(--navy-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    nav.tabs button:hover {
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    nav.tabs button.active {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.65rem;
+      color: var(--white);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin: 1rem 0 0.45rem;
+      color: var(--accent);
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      font-size: 0.96rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.9rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy-soft);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    td strong {
+      color: var(--white);
+    }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: rgba(217, 107, 44, 0.12);
+      padding: 0.9rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 1rem;
+      color: var(--white);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 1.15rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .btn:hover { background: var(--accent-hover); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .mini-card {
+      background: var(--navy-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .mini-card h4 {
+      color: var(--white);
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      margin-bottom: 0;
+    }
+
+    label.field {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--white);
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--navy);
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .calc-result {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .stat {
+      background: var(--navy-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem;
+      text-align: center;
+    }
+
+    .stat .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .stat .val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.7rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checklist-item:last-child { border-bottom: none; }
+
+    .checklist-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 0.2rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checklist-item label {
+      font-size: 0.92rem;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .checklist-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    details {
+      background: var(--navy-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 0.65rem;
+    }
+
+    summary {
+      font-weight: 700;
+      color: var(--white);
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+
+    details p {
+      margin-top: 0.6rem;
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      max-width: 1020px;
+      margin: 2rem auto 0;
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container brand-bar">
+      <div>
+        <div class="brand-title">Isaiah Builds Online</div>
+        <div class="brand-tagline">P2P Compliance &amp; Business Banking Hub &middot; Build Online. Market Smarter. Avoid the Hype.</div>
+      </div>
+      <div class="score-pill">Self-Audit Score: <span id="headerScore">0 / 10</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Hub Navigation">
+      <button type="button" class="tab-btn active" data-tab="overview">1. Overview &amp; Risks</button>
+      <button type="button" class="tab-btn" data-tab="banking">2. Banking &amp; Processors</button>
+      <button type="button" class="tab-btn" data-tab="calculator">3. Commission Calculator</button>
+      <button type="button" class="tab-btn" data-tab="checklist">4. Compliance Checklist</button>
+      <button type="button" class="tab-btn" data-tab="training">5. Training &amp; Guides</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="overview" class="tab-panel active">
+      <div class="card">
+        <h2>My P2P Model vs. Typical Programs</h2>
+        <p>Most traditional peer-to-peer (P2P) marketing programs move money fast with very little oversight. This hub is built like a transparent, audit-ready digital education business focused on real tools, clean math, and FTC compliance.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Typical P2P Direct-Pay Programs</th>
+                <th>Your Model (Isaiah Builds Online)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Product Value</strong></td>
+                <td>Thin, outdated PDFs or PLR bundles used mainly as an excuse to collect payments.</td>
+                <td><strong>Standalone, actionable tools:</strong> Interactive Business Banking &amp; Compliance Hub, live fee calculator, checklists, and 5 setup training modules.</td>
+              </tr>
+              <tr>
+                <td><strong>Payment Routing</strong></td>
+                <td>Manual member-to-member transfers via personal Cash App, Zelle, Venmo, or crypto wallets.</td>
+                <td><strong>Verified business processing:</strong> Automated checkouts through <strong>Stripe</strong> or <strong>Whop</strong> linked to dedicated business banking (<strong>Found</strong> / <strong>Novo</strong>) and business accounts (<strong>Cash App Business</strong> / <strong>PayPal Business</strong>).</td>
+              </tr>
+              <tr>
+                <td><strong>Compensation Math</strong></td>
+                <td>Multi-tier pass-ups, matrixes, "1-up" rules, or hidden admin fees that confuse beginners.</td>
+                <td><strong>Single-tier 50/50 net split:</strong> One level only. Every penny—from the processing fee to the exact payout—is published upfront.</td>
+              </tr>
+              <tr>
+                <td><strong>Buyer Protection</strong></td>
+                <td>"All sales final / no refunds" because money goes straight to an individual's personal pocket.</td>
+                <td><strong>14-day refund window:</strong> Commissions clear only after the refund window passes, protecting buyers and preventing negative balances.</td>
+              </tr>
+              <tr>
+                <td><strong>Marketing &amp; Claims</strong></td>
+                <td>Hype-driven "daily pay" screenshots, fake lifestyle flexes, and vague "automated system" promises.</td>
+                <td><strong>Strict FTC compliance:</strong> Zero income claims, no fake urgency, plain-English Terms of Service, and clear affiliate disclosures on every post and link.</td>
+              </tr>
+              <tr>
+                <td><strong>Tax Readiness</strong></td>
+                <td>Zero tracking or tax guidance—leaving members exposed to surprise 1099s or frozen personal accounts.</td>
+                <td><strong>Built-in audit trail:</strong> Automatic receipts, fee tracking, and W-9/1099 readiness taught directly in Module 1 and Module 3.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          "Most peer-to-peer programs tell you to send cash to a stranger's personal app and hope for the best. Mine uses real business processors, a simple 50/50 single-tier split, a 14-day refund window, and actual compliance training—no hype, no hidden math, and no fake income claims."
+        </div>
+
+        <button type="button" class="btn" onclick="switchTab('banking')">Explore Verified Business Accounts &rarr;</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: BANKING -->
+    <section id="banking" class="tab-panel">
+      <div class="card">
+        <h2>Business Banking &amp; Payment Processors</h2>
+        <p>Separating personal money from business activity keeps your records clean, simplifies tax time, and lowers the risk of sudden account freezes.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Found / Novo (Business Banking)</h4>
+            <p>Dedicated business checking for sole proprietors (EIN or SSN) to keep digital income and expenses completely separate from personal funds.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Stripe (2.9% + $0.30)</h4>
+            <p>Verified card processing with automated receipts, dispute records, clear fee tracking, and payout reporting.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Whop (2.7% + $0.30)</h4>
+            <p>Digital storefront and affiliate payout management with built-in customer access controls and clean audit logs.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Cash App Business / PayPal Business</h4>
+            <p>Use business-tier accounts only if accepting secondary payments—never mix personal P2P transfers with business sales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CALCULATOR -->
+    <section id="calculator" class="tab-panel">
+      <div class="card">
+        <h2>Single-Tier 50/50 Net Commission Calculator</h2>
+        <p>Every penny is calculated from the net pool after processing fees. Zero hidden tiers or surprise pass-ups.</p>
+
+        <label class="field" for="salePrice">Product Sale Price ($)</label>
+        <input type="number" id="salePrice" value="100" min="1" step="0.01" />
+
+        <label class="field" for="processor">Payment Processor</label>
+        <select id="processor">
+          <option value="stripe">Stripe (2.9% + $0.30)</option>
+          <option value="whop">Whop (2.7% + $0.30)</option>
+        </select>
+
+        <div class="calc-result">
+          <div class="stat">
+            <span class="label">Processing Fee</span>
+            <span class="val" id="outFee">$3.20</span>
+          </div>
+          <div class="stat">
+            <span class="label">Net Pool</span>
+            <span class="val" id="outNet">$96.80</span>
+          </div>
+          <div class="stat">
+            <span class="label">Affiliate Share (50%)</span>
+            <span class="val" id="outAff">$48.40</span>
+          </div>
+          <div class="stat">
+            <span class="label">Program Share (50%)</span>
+            <span class="val" id="outProg">$48.40</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHECKLIST -->
+    <section id="checklist" class="tab-panel">
+      <div class="card">
+        <h2>10-Item Self-Review Compliance Checklist</h2>
+        <p>Check each item as you verify your setup. Progress saves automatically in your browser (with safe in-memory fallback for iframe viewers).</p>
+        <div id="checklistContainer"></div>
+        <button type="button" class="btn" id="resetChecklistBtn" style="margin-top: 1rem; background: #131b6b; border: 1px solid rgba(255,255,255,0.2);">Reset Checklist</button>
+      </div>
+    </section>
+
+    <!-- TAB 5: TRAINING -->
+    <section id="training" class="tab-panel">
+      <div class="card">
+        <h2>5 Core Training Modules</h2>
+        <details open>
+          <summary>Module 1: Banking, EIN &amp; Financial Separation</summary>
+          <p>Setting up a sole proprietorship EIN, opening a dedicated business account (Found or Novo), and keeping clean bookkeeping from day one.</p>
+        </details>
+        <details>
+          <summary>Module 2: FTC Marketing Rules &amp; Truth in Advertising</summary>
+          <p>Eliminating unsubstantiated income claims, writing plain-English affiliate disclosures, and marketing honestly without hype.</p>
+        </details>
+        <details>
+          <summary>Module 3: Understanding P2P Payments, Net Commissions &amp; Financial Transparency</summary>
+          <p>How Stripe (2.9% + $0.30) and Whop (2.7% + $0.30) deduct processing fees before calculating the single-tier 50/50 net pool split, plus 14-day refund holdbacks.</p>
+        </details>
+        <details>
+          <summary>Module 4: Policies, Terms of Service &amp; Refund Handling</summary>
+          <p>Publishing clear Terms of Service, Privacy Policy, and a 14-day refund policy before accepting your first payment.</p>
+        </details>
+        <details>
+          <summary>Module 5: Tax Readiness &amp; Ongoing Self-Audits</summary>
+          <p>Tracking receipts, preparing W-9/1099 records, and reviewing every offer against your 10-item checklist.</p>
+        </details>
+
+        <h3>Frequently Asked Questions &amp; Compliance Disclaimers</h3>
+        <details>
+          <summary>Do I need a business bank account upfront?</summary>
+          <p>Starting with a dedicated business account helps separate records cleanly right away, though sole proprietors should choose what fits their state and banking eligibility.</p>
+        </details>
+        <details>
+          <summary>Does using Stripe or Whop guarantee my account won't be reviewed or held?</summary>
+          <p>No. Every payment processor enforces its own risk, reserve, and acceptable-use policies. Clean records and clear refund policies reduce risk, but never guarantee zero reviews.</p>
+        </details>
+        <details>
+          <summary>Is this checklist legal advice or FTC clearance?</summary>
+          <p>No. A 50/50 split, processor choice, banking setup, or self-review checklist is strictly educational and is not automatic legal proof or FTC clearance. Consider qualified legal review before launch.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Isaiah Builds Online</strong> &middot; Educational Business Operations &amp; Compliance Resource. No income claims, no earnings guarantees, not legal or tax advice.
+  </footer>
+
+  <script>
+    const memoryStore = {};
+    const safeStorage = {
+      getItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        }
+      },
+      setItem(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          memoryStore[key] = String(value);
+        }
+      },
+      removeItem(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {
+          delete memoryStore[key];
+        }
+      }
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      safeStorage.setItem('ibo_active_tab', tabId);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    function updateCalculator() {
+      const price = Math.max(0, parseFloat(document.getElementById('salePrice').value) || 0);
+      const proc = document.getElementById('processor').value;
+      const rate = proc === 'whop' ? 0.027 : 0.029;
+      const fixed = 0.30;
+      const fee = price > 0 ? (price * rate) + fixed : 0;
+      const net = Math.max(0, price - fee);
+      const share = net / 2;
+
+      document.getElementById('outFee').textContent = '$' + fee.toFixed(2);
+      document.getElementById('outNet').textContent = '$' + net.toFixed(2);
+      document.getElementById('outAff').textContent = '$' + share.toFixed(2);
+      document.getElementById('outProg').textContent = '$' + share.toFixed(2);
+    }
+
+    document.getElementById('salePrice').addEventListener('input', updateCalculator);
+    document.getElementById('processor').addEventListener('change', updateCalculator);
+
+    const checklistItems = [
+      { id: 'c1', title: 'Plain-English Compensation Plan', desc: 'Single-tier 50/50 net split explained clearly without jargon.' },
+      { id: 'c2', title: 'Upfront Fee & Deduction Disclosures', desc: 'Exact processing fees (Stripe / Whop) published before checkout.' },
+      { id: 'c3', title: 'No Hidden Recruitment Pressure', desc: 'Standalone product value without mandatory team-building or pass-ups.' },
+      { id: 'c4', title: 'Payment Processor Review', desc: 'Offer and funnel match Stripe / Whop acceptable-use rules.' },
+      { id: 'c5', title: 'Separate Business & Personal Banking', desc: 'Funds route to dedicated business accounts (Found / Novo / Business tier).' },
+      { id: 'c6', title: 'Clear FTC Affiliate Disclosures', desc: 'Visible disclosures on every link, video, post, and email.' },
+      { id: 'c7', title: 'Evidence-Backed Claims Only', desc: 'Zero fake income screenshots, daily pay hype, or guaranteed results.' },
+      { id: 'c8', title: '14-Day Refund Policy Published', desc: 'Buyer refund window is clearly stated before purchase.' },
+      { id: 'c9', title: 'Accessible Terms & Privacy Policy', desc: 'Links appear in the footer and checkout flow.' },
+      { id: 'c10', title: 'W-9 / 1099 Tax Readiness', desc: 'Receipts, fees, and payouts tracked cleanly for tax reporting.' }
+    ];
+
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      const saved = JSON.parse(safeStorage.getItem('ibo_checklist') || '{}');
+      container.innerHTML = '';
+      let done = 0;
+
+      checklistItems.forEach(item => {
+        const checked = !!saved[item.id];
+        if (checked) done++;
+
+        const row = document.createElement('div');
+        row.className = 'checklist-item';
+        row.innerHTML = `
+          <input type="checkbox" id="${item.id}" ${checked ? 'checked' : ''} />
+          <label for="${item.id}">
+            ${item.title}
+            <small>${item.desc}</small>
+          </label>
+        `;
+        row.querySelector('input').addEventListener('change', e => {
+          const current = JSON.parse(safeStorage.getItem('ibo_checklist') || '{}');
+          current[item.id] = e.target.checked;
+          safeStorage.setItem('ibo_checklist', JSON.stringify(current));
+          updateScore();
+        });
+        container.appendChild(row);
+      });
+
+      document.getElementById('headerScore').textContent = `${done} / ${checklistItems.length}`;
+    }
+
+    function updateScore() {
+      const saved = JSON.parse(safeStorage.getItem('ibo_checklist') || '{}');
+      const done = checklistItems.filter(item => !!saved[item.id]).length;
+      document.getElementById('headerScore').textContent = `${done} / ${checklistItems.length}`;
+    }
+
+    document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+      safeStorage.removeItem('ibo_checklist');
+      renderChecklist();
+    });
+
+    const lastTab = safeStorage.getItem('ibo_active_tab');
+    if (lastTab && document.getElementById(lastTab)) {
+      switchTab(lastTab);
+    }
+    updateCalculator();
+    renderChecklist();
+  </script>
+</body>
+</html>
