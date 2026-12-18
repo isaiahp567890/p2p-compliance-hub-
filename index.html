@@ -1,657 +1,346 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Isaiah Builds Online — P2P Compliance &amp; Business Banking Hub</title>
+  <title>P2P Compliance &amp; Business Banking Hub | Isaiah Builds Online</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#000435',
+            navyLight: '#000080',
+            navyCard: '#060a47',
+            brandOrange: '#D96B2C',
+            brandOrangeHover: '#bf5a22',
+            slateMuted: '#cbd5e1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --navy: #000435;
-      --navy-card: #0b1152;
-      --navy-soft: #131b6b;
-      --white: #FFFFFF;
-      --muted: #c9d1ea;
-      --accent: #D96B2C;
-      --accent-hover: #f07b39;
-      --border: rgba(255, 255, 255, 0.14);
-      --ok: #2ecc71;
-      --warn: #f1c40f;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    /* Base styling & smooth transitions */
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--navy);
-      color: var(--white);
-      line-height: 1.6;
-      padding-bottom: 3rem;
+      background-color: #000435;
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      background: linear-gradient(135deg, #000435 0%, #0d145c 100%);
-      border-bottom: 2px solid var(--accent);
-      padding: 1.25rem 1rem;
+    /* Custom range slider styled in brand orange */
+    input[type="range"].brand-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 9999px;
+      outline: none;
     }
-
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-
-    .brand-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-tagline {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .score-pill {
-      background: var(--navy-soft);
-      border: 1px solid var(--accent);
-      color: var(--white);
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .score-pill span {
-      color: var(--accent);
-    }
-
-    nav.tabs {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding: 0.9rem 0;
-      margin-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
-      -webkit-overflow-scrolling: touch;
-    }
-
-    nav.tabs button {
-      flex: 0 0 auto;
-      background: var(--navy-card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.65rem 1rem;
-      font-size: 0.9rem;
-      font-weight: 600;
+    input[type="range"].brand-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #D96B2C;
+      border: 3px solid #FFFFFF;
       cursor: pointer;
-      transition: all 0.15s ease;
+      box-shadow: 0 2px 10px rgba(217, 107, 44, 0.5);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].brand-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type="range"].brand-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #D96B2C;
+      border: 3px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(217, 107, 44, 0.5);
     }
 
-    nav.tabs button:hover {
-      border-color: var(--accent);
-      color: var(--white);
-    }
-
-    nav.tabs button.active {
-      background: var(--accent);
-      color: var(--white);
-      border-color: var(--accent);
-    }
-
+    /* Subtle fade animation for tab switching */
     .tab-panel {
-      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .tab-panel.active {
-      display: block;
+    /* Custom scrollbar for desktop polish */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
-
-    .card {
-      background: var(--navy-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
+    ::-webkit-scrollbar-track {
+      background: #000435;
     }
-
-    h2 {
-      font-size: 1.25rem;
-      margin-bottom: 0.65rem;
-      color: var(--white);
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
     }
-
-    h3 {
-      font-size: 1.05rem;
-      margin: 1rem 0 0.45rem;
-      color: var(--accent);
-    }
-
-    p {
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-      font-size: 0.96rem;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin: 0.9rem 0;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 560px;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 0.7rem 0.8rem;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--navy-soft);
-      color: var(--white);
-      font-weight: 700;
-    }
-
-    td {
-      color: var(--muted);
-    }
-
-    td strong {
-      color: var(--white);
-    }
-
-    .callout {
-      border-left: 4px solid var(--accent);
-      background: rgba(217, 107, 44, 0.12);
-      padding: 0.9rem 1rem;
-      border-radius: 0 8px 8px 0;
-      margin-top: 1rem;
-      color: var(--white);
-      font-style: italic;
-      font-size: 0.95rem;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--white);
-      border: none;
-      border-radius: 8px;
-      padding: 0.65rem 1.15rem;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      margin-top: 0.5rem;
-    }
-
-    .btn:hover { background: var(--accent-hover); }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-
-    .mini-card {
-      background: var(--navy-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-    }
-
-    .mini-card h4 {
-      color: var(--white);
-      margin-bottom: 0.35rem;
-      font-size: 1rem;
-    }
-
-    .mini-card p {
-      font-size: 0.88rem;
-      margin-bottom: 0;
-    }
-
-    label.field {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-      color: var(--white);
-    }
-
-    input[type="number"], select {
-      width: 100%;
-      padding: 0.6rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--navy);
-      color: var(--white);
-      font-size: 1rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .calc-result {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.75rem;
-      margin-top: 0.75rem;
-    }
-
-    .stat {
-      background: var(--navy-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.8rem;
-      text-align: center;
-    }
-
-    .stat .label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: block;
-    }
-
-    .stat .val {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-top: 0.2rem;
-      display: block;
-    }
-
-    .checklist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      padding: 0.7rem 0.6rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .checklist-item:last-child { border-bottom: none; }
-
-    .checklist-item input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      margin-top: 0.2rem;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .checklist-item label {
-      font-size: 0.92rem;
-      color: var(--white);
-      cursor: pointer;
-    }
-
-    .checklist-item small {
-      display: block;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    details {
-      background: var(--navy-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 0.95rem;
-      margin-bottom: 0.65rem;
-    }
-
-    summary {
-      font-weight: 700;
-      color: var(--white);
-      cursor: pointer;
-      font-size: 0.94rem;
-    }
-
-    details p {
-      margin-top: 0.6rem;
-      margin-bottom: 0;
-      font-size: 0.9rem;
-    }
-
-    footer {
-      max-width: 1020px;
-      margin: 2rem auto 0;
-      padding: 1rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D96B2C;
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-  <header>
-    <div class="container brand-bar">
-      <div>
-        <div class="brand-title">Isaiah Builds Online</div>
-        <div class="brand-tagline">P2P Compliance &amp; Business Banking Hub &middot; Build Online. Market Smarter. Avoid the Hype.</div>
+  <!-- Header / Brand Bar -->
+  <header class="border-b border-white/10 bg-[#000435]/95 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-brandOrange flex items-center justify-center shadow-lg shadow-brandOrange/25 shrink-0">
+          <!-- Shield Check SVG Icon -->
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brandOrange/20 text-brandOrange border border-brandOrange/40">
+              Isaiah Builds Online
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight mt-0.5">
+            P2P Compliance &amp; Business Banking Hub
+          </h1>
+          <p class="text-xs sm:text-sm text-slateMuted font-medium">
+            Build Online. Market Smarter. Avoid the Hype.
+          </p>
+        </div>
       </div>
-      <div class="score-pill">Self-Audit Score: <span id="headerScore">0 / 10</span></div>
+
+      <!-- Quick Status Badge -->
+      <div class="flex items-center gap-3 self-start md:self-center">
+        <div class="px-3.5 py-2 rounded-xl bg-navyCard border border-white/10 text-xs flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slateMuted">Readiness Score:</span>
+          <span id="headerScoreBadge" class="font-bold text-brandOrange">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <nav class="flex gap-2 overflow-x-auto pb-3 no-scrollbar" aria-label="Primary Tabs">
+        <button data-tab="overview" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-brandOrange text-white shadow-md shadow-brandOrange/20">
+          1. Overview &amp; Risks
+        </button>
+        <button data-tab="directory" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-navyCard text-slateMuted border border-white/10 hover:text-white hover:border-white/25">
+          2. Banking &amp; Processors
+        </button>
+        <button data-tab="calculator" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-navyCard text-slateMuted border border-white/10 hover:text-white hover:border-white/25">
+          3. Commission Calculator
+        </button>
+        <button data-tab="checklist" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-navyCard text-slateMuted border border-white/10 hover:text-white hover:border-white/25">
+          4. Compliance Checklist
+        </button>
+        <button data-tab="training" class="nav-tab whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-navyCard text-slateMuted border border-white/10 hover:text-white hover:border-white/25">
+          5. Training &amp; Guides
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <nav class="tabs" aria-label="Hub Navigation">
-      <button type="button" class="tab-btn active" data-tab="overview">1. Overview &amp; Risks</button>
-      <button type="button" class="tab-btn" data-tab="banking">2. Banking &amp; Processors</button>
-      <button type="button" class="tab-btn" data-tab="calculator">3. Commission Calculator</button>
-      <button type="button" class="tab-btn" data-tab="checklist">4. Compliance Checklist</button>
-      <button type="button" class="tab-btn" data-tab="training">5. Training &amp; Guides</button>
-    </nav>
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
 
-    <!-- TAB 1: OVERVIEW -->
-    <section id="overview" class="tab-panel active">
-      <div class="card">
-        <h2>My P2P Model vs. Typical Programs</h2>
-        <p>Most traditional peer-to-peer (P2P) marketing programs move money fast with very little oversight. This hub is built like a transparent, audit-ready digital education business focused on real tools, clean math, and FTC compliance.</p>
+    <!-- ========================================== -->
+    <!-- TAB 1: OVERVIEW & WHY BUSINESS ACCOUNTS    -->
+    <!-- ========================================== -->
+    <section id="tab-overview" class="tab-panel space-y-8">
+      <!-- Hero Callout -->
+      <div class="rounded-2xl bg-gradient-to-br from-navyLight/60 via-navyCard to-navyCard border border-white/15 p-6 sm:p-8 shadow-xl">
+        <div class="max-w-3xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-brandOrange/20 text-brandOrange border border-brandOrange/30 mb-3">
+            Radical Transparency Blueprint
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Why You Must Stop Running P2P Programs on Personal Payment Apps
+          </h2>
+          <p class="mt-3 text-slateMuted text-sm sm:text-base leading-relaxed">
+            Most peer-to-peer (P2P) direct programs get shut down because they run business volume through personal Cash App, Venmo, or Zelle accounts. That violates payment-app Terms of Service, triggers sudden account freezes, mixes personal money with business income, and creates serious tax and FTC compliance blind spots. Switching to a verified <strong class="text-white">business bank account</strong> and <strong class="text-white">compliant payment processor</strong> protects your money, your buyers, and your reputation.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <button onclick="switchTab('directory')" class="px-5 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeHover text-white font-semibold text-sm transition shadow-lg shadow-brandOrange/25">
+              Explore Verified Business Accounts
+            </button>
+            <button onclick="switchTab('checklist')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition">
+              Run Your Compliance Audit
+            </button>
+          </div>
+        </div>
+      </div>
 
-        <div class="table-wrap">
-          <table>
+      <!-- Side-by-Side Comparison Table -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2">
+          <div>
+            <h3 class="text-xl font-bold text-white">Personal P2P vs. Compliant Business Stack</h3>
+            <p class="text-sm text-slateMuted">A clear, side-by-side breakdown of what separates risky hype programs from durable online businesses.</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-white/15 bg-navyCard shadow-xl">
+          <table class="w-full text-left border-collapse min-w-[640px]">
             <thead>
-              <tr>
-                <th>Feature</th>
-                <th>Typical P2P Direct-Pay Programs</th>
-                <th>Your Model (Isaiah Builds Online)</th>
+              <tr class="border-b border-white/10 bg-navyLight/40">
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-slateMuted w-1/4">Category</th>
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-red-400 w-[37.5%]">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                    Personal P2P Account (Risky)
+                  </span>
+                </th>
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-emerald-400 w-[37.5%]">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    Compliant Business Stack (Protected)
+                  </span>
+                </th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><strong>Product Value</strong></td>
-                <td>Thin, outdated PDFs or PLR bundles used mainly as an excuse to collect payments.</td>
-                <td><strong>Standalone, actionable tools:</strong> Interactive Business Banking &amp; Compliance Hub, live fee calculator, checklists, and 5 setup training modules.</td>
+            <tbody class="divide-y divide-white/10 text-sm">
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-semibold text-white">Account Stability</td>
+                <td class="p-4 text-slateMuted">High risk of sudden account freezes, holds, or permanent bans for commercial activity on a personal profile.</td>
+                <td class="p-4 text-white">Verified for commercial sales under a business banking &amp; merchant processing agreement.</td>
               </tr>
-              <tr>
-                <td><strong>Payment Routing</strong></td>
-                <td>Manual member-to-member transfers via personal Cash App, Zelle, Venmo, or crypto wallets.</td>
-                <td><strong>Verified business processing:</strong> Automated checkouts through <strong>Stripe</strong> or <strong>Whop</strong> linked to dedicated business banking (<strong>Found</strong> / <strong>Novo</strong>) and business accounts (<strong>Cash App Business</strong> / <strong>PayPal Business</strong>).</td>
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-semibold text-white">Fund Separation</td>
+                <td class="p-4 text-slateMuted">Commingled personal &amp; business funds make profit tracking impossible and raise audit red flags.</td>
+                <td class="p-4 text-white">Dedicated business checking (Found or Novo) separates income, tax reserves, and expenses cleanly.</td>
               </tr>
-              <tr>
-                <td><strong>Compensation Math</strong></td>
-                <td>Multi-tier pass-ups, matrixes, "1-up" rules, or hidden admin fees that confuse beginners.</td>
-                <td><strong>Single-tier 50/50 net split:</strong> One level only. Every penny—from the processing fee to the exact payout—is published upfront.</td>
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-semibold text-white">Tax Reporting (1099s)</td>
+                <td class="p-4 text-slateMuted">Missed or confusing 1099-K / 1099-NEC reporting leaves you scrambling at tax time with zero expense ledger.</td>
+                <td class="p-4 text-white">Automated W-9 collection, downloadable CSV ledgers, and clean 1099-NEC / 1099-K records.</td>
               </tr>
-              <tr>
-                <td><strong>Buyer Protection</strong></td>
-                <td>"All sales final / no refunds" because money goes straight to an individual's personal pocket.</td>
-                <td><strong>14-day refund window:</strong> Commissions clear only after the refund window passes, protecting buyers and preventing negative balances.</td>
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-semibold text-white">Buyer &amp; Dispute Protection</td>
+                <td class="p-4 text-slateMuted">Friends-and-family transfers lack formal receipts, refund workflows, or commercial dispute resolution.</td>
+                <td class="p-4 text-white">Instant itemized receipts, clear refund windows, and structured chargeback protection.</td>
               </tr>
-              <tr>
-                <td><strong>Marketing &amp; Claims</strong></td>
-                <td>Hype-driven "daily pay" screenshots, fake lifestyle flexes, and vague "automated system" promises.</td>
-                <td><strong>Strict FTC compliance:</strong> Zero income claims, no fake urgency, plain-English Terms of Service, and clear affiliate disclosures on every post and link.</td>
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-semibold text-white">FTC &amp; Program Compliance</td>
+                <td class="p-4 text-slateMuted">Direct manual gifting with no standalone product triggers regulatory and Terms of Service violations.</td>
+                <td class="p-4 text-white">Product-first value, single-tier net commissions, FTC disclosures, and public fee math.</td>
               </tr>
-              <tr>
-                <td><strong>Tax Readiness</strong></td>
-                <td>Zero tracking or tax guidance—leaving members exposed to surprise 1099s or frozen personal accounts.</td>
-                <td><strong>Built-in audit trail:</strong> Automatic receipts, fee tracking, and W-9/1099 readiness taught directly in Module 1 and Module 3.</td>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3 Key Risk Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-navyCard border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-brandOrange/20 text-brandOrange flex items-center justify-center mb-3 font-bold">01</div>
+          <h4 class="font-bold text-white text-base">Zero Hidden Math</h4>
+          <p class="text-sm text-slateMuted mt-1.5 leading-relaxed">
+            Every dollar is accounted for upfront: processing fee, net pool, single-tier affiliate payout, and program owner revenue.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-navyCard border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-brandOrange/20 text-brandOrange flex items-center justify-center mb-3 font-bold">02</div>
+          <h4 class="font-bold text-white text-base">Clean Audit Trails</h4>
+          <p class="text-sm text-slateMuted mt-1.5 leading-relaxed">
+            Routing transactions through Stripe, Whop, Cash App Business, or PayPal Business keeps every sale documented automatically.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-navyCard border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-brandOrange/20 text-brandOrange flex items-center justify-center mb-3 font-bold">03</div>
+          <h4 class="font-bold text-white text-base">No Hype, No Guarantees</h4>
+          <p class="text-sm text-slateMuted mt-1.5 leading-relaxed">
+            A strict No-Income-Claims policy keeps promoters compliant with FTC endorsement rules and builds real long-term trust.
+          </p>
+        </div>
+      </div>
+
+      <!-- Featured Comparison: My P2P Model vs. Typical Programs -->
+      <div class="space-y-4 pt-2">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brandOrange/20 text-brandOrange border border-brandOrange/30 mb-1.5">
+              How I Do It Differently
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white">My P2P Model vs. Typical Programs</h3>
+            <p class="text-sm text-slateMuted mt-0.5">
+              Side-by-side proof of what separates the Isaiah Builds Online standard from typical direct-pay marketing offers.
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-white/15 bg-navyCard shadow-xl">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-white/10 bg-navyLight/40">
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-slateMuted w-1/5">Feature</th>
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-red-400 w-2/5">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                    Typical P2P Direct-Pay Programs
+                  </span>
+                </th>
+                <th class="p-4 text-xs font-bold uppercase tracking-wider text-brandOrange w-2/5">
+                  <span class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brandOrange"></span>
+                    Your Model (Isaiah Builds Online)
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-sm">
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-bold text-white align-top">Product Value</td>
+                <td class="p-4 text-slateMuted align-top">Thin, outdated PDFs or PLR bundles used mainly as an excuse to collect payments.</td>
+                <td class="p-4 text-white align-top"><strong class="text-brandOrange">Standalone, actionable tools:</strong> Interactive Business Banking &amp; Compliance Hub, live fee calculator, checklists, and 5 setup training modules.</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-bold text-white align-top">Payment Routing</td>
+                <td class="p-4 text-slateMuted align-top">Manual member-to-member transfers via personal Cash App, Zelle, Venmo, or crypto wallets.</td>
+                <td class="p-4 text-white align-top"><strong class="text-brandOrange">Verified business processing:</strong> Automated checkouts through Stripe or Whop linked to dedicated business banking (Found / Novo) and business accounts (Cash App Business / PayPal Business).</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-bold text-white align-top">Compensation Math</td>
+                <td class="p-4 text-slateMuted align-top">Multi-tier pass-ups, matrixes, '1-up' rules, or hidden admin fees that confuse beginners.</td>
+                <td class="p-4 text-white align-top"><strong class="text-brandOrange">Single-tier 50/50 net split:</strong> One level only. Every penny—from the processing fee to the exact payout—is published upfront.</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-bold text-white align-top">Buyer Protection</td>
+                <td class="p-4 text-slateMuted align-top">'All sales final / no refunds' because money goes straight to an individual's personal pocket.</td>
+                <td class="p-4 text-white align-top"><strong class="text-brandOrange">14-day refund window:</strong> Commissions clear only after the refund window passes, protecting buyers and preventing negative balances.</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-bold text-white align-top">Marketing &amp; Claims</td>
+                <td class="p-4 text-slateMuted align-top">Hype-driven 'daily pay' screenshots, fake lifestyle flexes, and vague 'automated system' promises.</td>
+                <td class="p-4 text-white align-top"><strong class="text-brandOrange">Strict FTC compliance:</strong> Zero income claims, no fake urgency, plain-English Terms of Service, and clear affiliate disclosures on every post and link.</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition">
+                <td class="p-4 font-bold text-white align-top">Tax Readiness</td>
+                <td class="p-4 text-slateMuted align-top">Zero tracking or tax guidance—leaving members exposed to surprise 1099s or frozen personal accounts.</td>
+                <td class="p-4 text-white align-top"><strong class="text-brandOrange">Built-in audit trail:</strong> Automatic receipts, fee tracking, and W-9/1099 readiness taught directly in Module 1 and Module 3.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="callout">
-          "Most peer-to-peer programs tell you to send cash to a stranger's personal app and hope for the best. Mine uses real business processors, a simple 50/50 single-tier split, a 14-day refund window, and actual compliance training—no hype, no hidden math, and no fake income claims."
-        </div>
-
-        <button type="button" class="btn" onclick="switchTab('banking')">Explore Verified Business Accounts &rarr;</button>
-      </div>
-    </section>
-
-    <!-- TAB 2: BANKING -->
-    <section id="banking" class="tab-panel">
-      <div class="card">
-        <h2>Business Banking &amp; Payment Processors</h2>
-        <p>Separating personal money from business activity keeps your records clean, simplifies tax time, and lowers the risk of sudden account freezes.</p>
-        <div class="grid-2">
-          <div class="mini-card">
-            <h4>Found / Novo (Business Banking)</h4>
-            <p>Dedicated business checking for sole proprietors (EIN or SSN) to keep digital income and expenses completely separate from personal funds.</p>
-          </div>
-          <div class="mini-card">
-            <h4>Stripe (2.9% + $0.30)</h4>
-            <p>Verified card processing with automated receipts, dispute records, clear fee tracking, and payout reporting.</p>
-          </div>
-          <div class="mini-card">
-            <h4>Whop (2.7% + $0.30)</h4>
-            <p>Digital storefront and affiliate payout management with built-in customer access controls and clean audit logs.</p>
-          </div>
-          <div class="mini-card">
-            <h4>Cash App Business / PayPal Business</h4>
-            <p>Use business-tier accounts only if accepting secondary payments—never mix personal P2P transfers with business sales.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: CALCULATOR -->
-    <section id="calculator" class="tab-panel">
-      <div class="card">
-        <h2>Single-Tier 50/50 Net Commission Calculator</h2>
-        <p>Every penny is calculated from the net pool after processing fees. Zero hidden tiers or surprise pass-ups.</p>
-
-        <label class="field" for="salePrice">Product Sale Price ($)</label>
-        <input type="number" id="salePrice" value="100" min="1" step="0.01" />
-
-        <label class="field" for="processor">Payment Processor</label>
-        <select id="processor">
-          <option value="stripe">Stripe (2.9% + $0.30)</option>
-          <option value="whop">Whop (2.7% + $0.30)</option>
-        </select>
-
-        <div class="calc-result">
-          <div class="stat">
-            <span class="label">Processing Fee</span>
-            <span class="val" id="outFee">$3.20</span>
-          </div>
-          <div class="stat">
-            <span class="label">Net Pool</span>
-            <span class="val" id="outNet">$96.80</span>
-          </div>
-          <div class="stat">
-            <span class="label">Affiliate Share (50%)</span>
-            <span class="val" id="outAff">$48.40</span>
-          </div>
-          <div class="stat">
-            <span class="label">Program Share (50%)</span>
-            <span class="val" id="outProg">$48.40</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: CHECKLIST -->
-    <section id="checklist" class="tab-panel">
-      <div class="card">
-        <h2>10-Item Self-Review Compliance Checklist</h2>
-        <p>Check each item as you verify your setup. Progress saves automatically in your browser (with safe in-memory fallback for iframe viewers).</p>
-        <div id="checklistContainer"></div>
-        <button type="button" class="btn" id="resetChecklistBtn" style="margin-top: 1rem; background: #131b6b; border: 1px solid rgba(255,255,255,0.2);">Reset Checklist</button>
-      </div>
-    </section>
-
-    <!-- TAB 5: TRAINING -->
-    <section id="training" class="tab-panel">
-      <div class="card">
-        <h2>5 Core Training Modules</h2>
-        <details open>
-          <summary>Module 1: Banking, EIN &amp; Financial Separation</summary>
-          <p>Setting up a sole proprietorship EIN, opening a dedicated business account (Found or Novo), and keeping clean bookkeeping from day one.</p>
-        </details>
-        <details>
-          <summary>Module 2: FTC Marketing Rules &amp; Truth in Advertising</summary>
-          <p>Eliminating unsubstantiated income claims, writing plain-English affiliate disclosures, and marketing honestly without hype.</p>
-        </details>
-        <details>
-          <summary>Module 3: Understanding P2P Payments, Net Commissions &amp; Financial Transparency</summary>
-          <p>How Stripe (2.9% + $0.30) and Whop (2.7% + $0.30) deduct processing fees before calculating the single-tier 50/50 net pool split, plus 14-day refund holdbacks.</p>
-        </details>
-        <details>
-          <summary>Module 4: Policies, Terms of Service &amp; Refund Handling</summary>
-          <p>Publishing clear Terms of Service, Privacy Policy, and a 14-day refund policy before accepting your first payment.</p>
-        </details>
-        <details>
-          <summary>Module 5: Tax Readiness &amp; Ongoing Self-Audits</summary>
-          <p>Tracking receipts, preparing W-9/1099 records, and reviewing every offer against your 10-item checklist.</p>
-        </details>
-
-        <h3>Frequently Asked Questions &amp; Compliance Disclaimers</h3>
-        <details>
-          <summary>Do I need a business bank account upfront?</summary>
-          <p>Starting with a dedicated business account helps separate records cleanly right away, though sole proprietors should choose what fits their state and banking eligibility.</p>
-        </details>
-        <details>
-          <summary>Does using Stripe or Whop guarantee my account won't be reviewed or held?</summary>
-          <p>No. Every payment processor enforces its own risk, reserve, and acceptable-use policies. Clean records and clear refund policies reduce risk, but never guarantee zero reviews.</p>
-        </details>
-        <details>
-          <summary>Is this checklist legal advice or FTC clearance?</summary>
-          <p>No. A 50/50 split, processor choice, banking setup, or self-review checklist is strictly educational and is not automatic legal proof or FTC clearance. Consider qualified legal review before launch.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <strong>Isaiah Builds Online</strong> &middot; Educational Business Operations &amp; Compliance Resource. No income claims, no earnings guarantees, not legal or tax advice.
-  </footer>
-
-  <script>
-    const memoryStore = {};
-    const safeStorage = {
-      getItem(key) {
-        try {
-          return window.localStorage.getItem(key);
-        } catch (e) {
-          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
-        }
-      },
-      setItem(key, value) {
-        try {
-          window.localStorage.setItem(key, value);
-        } catch (e) {
-          memoryStore[key] = String(value);
-        }
-      },
-      removeItem(key) {
-        try {
-          window.localStorage.removeItem(key);
-        } catch (e) {
-          delete memoryStore[key];
-        }
-      }
-    };
-
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
-      });
-      document.querySelectorAll('.tab-panel').forEach(panel => {
-        panel.classList.toggle('active', panel.id === tabId);
-      });
-      safeStorage.setItem('ibo_active_tab', tabId);
-    }
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        switchTab(btn.getAttribute('data-tab'));
-      });
-    });
-
-    function updateCalculator() {
-      const price = Math.max(0, parseFloat(document.getElementById('salePrice').value) || 0);
-      const proc = document.getElementById('processor').value;
-      const rate = proc === 'whop' ? 0.027 : 0.029;
-      const fixed = 0.30;
-      const fee = price > 0 ? (price * rate) + fixed : 0;
-      const net = Math.max(0, price - fee);
-      const share = net / 2;
-
-      document.getElementById('outFee').textContent = '$' + fee.toFixed(2);
-      document.getElementById('outNet').textContent = '$' + net.toFixed(2);
-      document.getElementById('outAff').textContent = '$' + share.toFixed(2);
-      document.getElementById('outProg').textContent = '$' + share.toFixed(2);
-    }
-
-    document.getElementById('salePrice').addEventListener('input', updateCalculator);
-    document.getElementById('processor').addEventListener('change', updateCalculator);
-
-    const checklistItems = [
-      { id: 'c1', title: 'Plain-English Compensation Plan', desc: 'Single-tier 50/50 net split explained clearly without jargon.' },
-      { id: 'c2', title: 'Upfront Fee & Deduction Disclosures', desc: 'Exact processing fees (Stripe / Whop) published before checkout.' },
-      { id: 'c3', title: 'No Hidden Recruitment Pressure', desc: 'Standalone product value without mandatory team-building or pass-ups.' },
-      { id: 'c4', title: 'Payment Processor Review', desc: 'Offer and funnel match Stripe / Whop acceptable-use rules.' },
-      { id: 'c5', title: 'Separate Business & Personal Banking', desc: 'Funds route to dedicated business accounts (Found / Novo / Business tier).' },
-      { id: 'c6', title: 'Clear FTC Affiliate Disclosures', desc: 'Visible disclosures on every link, video, post, and email.' },
-      { id: 'c7', title: 'Evidence-Backed Claims Only', desc: 'Zero fake income screenshots, daily pay hype, or guaranteed results.' },
-      { id: 'c8', title: '14-Day Refund Policy Published', desc: 'Buyer refund window is clearly stated before purchase.' },
-      { id: 'c9', title: 'Accessible Terms & Privacy Policy', desc: 'Links appear in the footer and checkout flow.' },
-      { id: 'c10', title: 'W-9 / 1099 Tax Readiness', desc: 'Receipts, fees, and payouts tracked cleanly for tax reporting.' }
-    ];
-
-    function renderChecklist() {
-      const container = document.getElementById('checklistContainer');
-      const saved = JSON.parse(safeStorage.getItem('ibo_checklist') || '{}');
-      container.innerHTML = '';
-      let done = 0;
-
-      checklistItems.forEach(item => {
-        const checked = !!saved[item.id];
-        if (checked) done++;
-
-        const row = document.createElement('div');
-        row.className = 'checklist-item';
-        row.innerHTML = `
-          <input type="checkbox" id="${item.id}" ${checked ? 'checked' : ''} />
-          <label for="${item.id}">
-            ${item.title}
-            <small>${item.desc}</small>
-          </label>
-        `;
-        row.querySelector('input').addEventListener('change', e => {
-          const current = JSON.parse(safeStorage.getItem('ibo_checklist') || '{}');
-          current[item.id] = e.target.checked;
-          safeStorage.setItem('ibo_checklist', JSON.stringify(current));
-          updateScore();
-        });
-        container.appendChild(row);
-      });
-
-      document.getElementById('headerScore').textContent = `${done} / ${checklistItems.length}`;
-    }
-
-    function updateScore() {
-      const saved = JSON.parse(safeStorage.getItem('ibo_checklist') || '{}');
-      const done = checklistItems.filter(item => !!saved[item.id]).length;
-      document.getElementById('headerScore').textContent = `${done} / ${checklistItems.length}`;
-    }
-
-    document.getElementById('resetChecklistBtn').addEventListener('click', () => {
-      safeStorage.removeItem('ibo_checklist');
-      renderChecklist();
-    });
-
-    const lastTab = safeStorage.getItem('ibo_active_tab');
-    if (lastTab && document.getElementById(lastTab)) {
-      switchTab(lastTab);
-    }
-    updateCalculator();
-    renderChecklist();
-  </script>
-</body>
-</html>
+        <!-- One-Sentence Pitch Callout Box -->
+        <div class="rounded-2xl bg-gradient-to-r from-brandOrange/20 via-navyCard to-navyCard border border-brandOrange/50 p-5 sm:p-6 shadow-lg flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-brandOrange/25 text-brandOrange flex items-center justify-cent
